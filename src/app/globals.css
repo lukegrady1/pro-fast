@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand */
+  --color-red: #c8102e;
+  --color-red-dark: #9e0c23;
+  --color-navy: #122a4a;
+  --color-navy-deep: #0a1a30;
+
+  /* Neutrals */
+  --color-ink: #14181f;
+  --color-slate: #5b6573;
+  --color-steel: #c9ced6;
+  --color-mist: #f4f6f9;
+
+  /* Utility */
+  --color-success: #1e9e5a;
+
+  /* Typography — wired to next/font CSS variables */
+  --font-display: var(--font-archivo), system-ui, sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+
+  /* Corners stay sharp */
+  --radius-sharp: 2px;
+  --radius-card: 4px;
+
+  /* Easing */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-quint: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Navy-tinted soft shadows */
+  --shadow-card: 0 1px 2px rgba(10, 26, 48, 0.06), 0 8px 24px rgba(10, 26, 48, 0.08);
+  --shadow-lift: 0 4px 8px rgba(10, 26, 48, 0.08), 0 18px 40px rgba(10, 26, 48, 0.14);
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: var(--color-ink);
+}
+
+* {
+  border-color: var(--color-steel);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Display type defaults */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Eyebrow / kicker / stat label motif */
+.eyebrow {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-red);
+}
+
+/* Fluid display scale */
+.h1-hero {
+  font-size: clamp(2.75rem, 6vw, 5rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.h2-section {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+/* The "duct seam" hairline */
+.hairline {
+  border-top: 1px solid var(--color-steel);
+}
+
+/* Brushed-metal atmosphere for dark sections */
+.brushed-metal {
+  background-image:
+    repeating-linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0.022) 0px,
+      rgba(255, 255, 255, 0.022) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(120% 120% at 15% -10%, rgba(255, 255, 255, 0.06) 0%, transparent 45%),
+    radial-gradient(90% 90% at 100% 0%, rgba(200, 16, 46, 0.12) 0%, transparent 50%);
+}
+
+/* Visible accent focus ring — keyboard a11y */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+  border-radius: var(--radius-sharp);
+}
+
+/* Honor reduced-motion globally for CSS animation/transitions */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Selection */
+::selection {
+  background: var(--color-red);
+  color: #fff;
+}
